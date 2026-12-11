@@ -1,0 +1,544 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2023-02-09 16:55:52.860504",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tb_activity",
+  "activity_image",
+  "blueprint_sb",
+  "created_from_blueprint",
+  "movie_or_play",
+  "starting_point",
+  "destination_point",
+  "general_information_section",
+  "community_agent",
+  "organized_by_user",
+  "image",
+  "workspace",
+  "cost",
+  "schedule_section",
+  "activity_start",
+  "activity_end",
+  "activity_duration",
+  "repeat_activity",
+  "repeat__on",
+  "repeat_till",
+  "schedule_column",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+  "activity_details_section",
+  "activity_title",
+  "activity_description",
+  "is_free",
+  "target_audience",
+  "hobbies",
+  "hobbies_add_all_button",
+  "limited_places_section",
+  "limited_places",
+  "capacity",
+  "location_section",
+  "community_agents_premises",
+  "address",
+  "municipality",
+  "accessibility",
+  "accessibility_notes",
+  "map_preview",
+  "additional_info_section",
+  "activity_notes",
+  "activity_url",
+  "section_break_fzyx",
+  "raven_channel",
+  "reminder_sent",
+  "archival_warning_sent",
+  "archived_in_raven",
+  "tb_beneficiaries",
+  "assigned_beneficiaries_list",
+  "assigned_beneficiaries_count",
+  "free_slots",
+  "suggested_beneficiaries_list"
+ ],
+ "fields": [
+  {
+   "fieldname": "community_agent",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Community Agent",
+   "options": "Community Agent"
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "activity_details_section",
+   "fieldtype": "Section Break",
+   "label": "Event information"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "schedule_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "map_preview",
+   "fieldtype": "HTML",
+   "label": "Map",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "additional_info_section",
+   "fieldtype": "Section Break",
+   "label": "Additional information"
+  },
+  {
+   "fieldname": "general_information_section",
+   "fieldtype": "Section Break",
+   "label": "General information"
+  },
+  {
+   "fieldname": "municipality",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Municipality",
+   "options": "Municipality",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hobbies",
+   "fieldtype": "Table MultiSelect",
+   "label": "Hobbies",
+   "options": "Child Hobby"
+  },
+  {
+   "fieldname": "hobbies_add_all_button",
+   "fieldtype": "HTML",
+   "label": "Add All Hobbies"
+  },
+  {
+   "fieldname": "activity_image",
+   "fieldtype": "HTML",
+   "label": "Image"
+  },
+  {
+   "fieldname": "activity_description",
+   "fieldtype": "Text",
+   "label": "Description and requisites"
+  },
+  {
+   "fieldname": "activity_start",
+   "fieldtype": "Datetime",
+   "label": "Start date",
+   "reqd": 1
+  },
+  {
+   "description": "If the activity repeats, the date must be the same as start date, then set the end time.",
+   "fieldname": "activity_end",
+   "fieldtype": "Datetime",
+   "label": "End date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "activity_duration",
+   "fieldtype": "HTML",
+   "label": "Time",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "repeat_activity",
+   "fieldtype": "Check",
+   "label": "Repeat activity"
+  },
+  {
+   "depends_on": "eval:doc.repeat_activity",
+   "fieldname": "repeat__on",
+   "fieldtype": "Select",
+   "label": "Repeat  on",
+   "mandatory_depends_on": "eval:doc.repeat_activity",
+   "options": "\nDaily\nWeekly\nMonthly\nTrimestral\nYearly"
+  },
+  {
+   "depends_on": "eval:doc.repeat_activity",
+   "description": "Leave blank to repeat indefinitely",
+   "fieldname": "repeat_till",
+   "fieldtype": "Date",
+   "label": "Repeat till"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "monday",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "tuesday",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "wednesday",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "thursday",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "friday",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "saturday",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.repeat_activity && doc.repeat__on===\"Weekly\"",
+   "fieldname": "sunday",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "fieldname": "activity_url",
+   "fieldtype": "Data",
+   "label": "Activity URL"
+  },
+  {
+   "fieldname": "activity_notes",
+   "fieldtype": "Text",
+   "label": "Observations"
+  },
+  {
+   "bold": 1,
+   "fieldname": "activity_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "limited_places",
+   "fieldtype": "Check",
+   "label": "Limited places"
+  },
+  {
+   "depends_on": "eval:doc.limited_places == 1",
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Capacity"
+  },
+  {
+   "fieldname": "assigned_beneficiaries_count",
+   "fieldtype": "Int",
+   "is_virtual": 1,
+   "label": "Number of participating beneficiaries",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.limited_places == 1",
+   "fieldname": "free_slots",
+   "fieldtype": "Int",
+   "is_virtual": 1,
+   "label": "Free slots",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assigned_beneficiaries_list",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "suggested_beneficiaries_list",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "tb_activity",
+   "fieldtype": "Tab Break",
+   "label": "Activity"
+  },
+  {
+   "fieldname": "tb_beneficiaries",
+   "fieldtype": "Tab Break",
+   "label": "Beneficiaries"
+  },
+  {
+   "bold": 1,
+   "fieldname": "created_from_blueprint",
+   "fieldtype": "Link",
+   "label": "Blueprint",
+   "options": "Activity Blueprint",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Activity Image",
+   "make_attachment_public": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "limited_places_section",
+   "fieldtype": "Section Break",
+   "label": "Limited places"
+  },
+  {
+   "default": "0",
+   "fieldname": "accessibility",
+   "fieldtype": "Check",
+   "label": "Accessibility"
+  },
+  {
+   "fieldname": "accessibility_notes",
+   "fieldtype": "Small Text",
+   "label": "Accessibility  Notes"
+  },
+  {
+   "default": "0",
+   "fieldname": "community_agents_premises",
+   "fieldtype": "Check",
+   "label": "Community Agent's Premises"
+  },
+  {
+   "description": "Leave empty for a general activity for everyone.",
+   "fieldname": "target_audience",
+   "fieldtype": "Link",
+   "label": "Target Audience",
+   "options": "Collective"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_free",
+   "fieldtype": "Check",
+   "label": "Free"
+  },
+  {
+   "fieldname": "section_break_fzyx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "raven_channel",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Channel",
+   "options": "Raven Channel"
+  },
+  {
+   "default": "0",
+   "fieldname": "reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Reminder Sent",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "archival_warning_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Archival Warning Sent",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "archived_in_raven",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Archived in Raven",
+   "read_only": 1
+  },
+  {
+   "description": "Pick a blueprint to base this activity on.",
+   "fieldname": "blueprint_sb",
+   "fieldtype": "Section Break",
+   "label": "Blueprint"
+  },
+  {
+   "fieldname": "starting_point",
+   "fieldtype": "Small Text",
+   "label": "Starting Point"
+  },
+  {
+   "fieldname": "destination_point",
+   "fieldtype": "Small Text",
+   "label": "Destination Point"
+  },
+  {
+   "fieldname": "movie_or_play",
+   "fieldtype": "Small Text",
+   "label": "Movie/Play"
+  },
+  {
+   "description": "Cost in euros",
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "non_negative": 1
+  },
+  {
+   "description": "This person is the one who dynamizes the activity and manages attendance.",
+   "fieldname": "organized_by_user",
+   "fieldtype": "Link",
+   "label": "Organized by",
+   "options": "User"
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-08 18:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Activity",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Beneficiary",
+   "select": 1,
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dynamizer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Referent",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "activity_title"
+}

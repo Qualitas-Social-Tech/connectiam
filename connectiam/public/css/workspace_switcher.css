@@ -1,0 +1,55 @@
+/* Workspace Switcher Styles */
+.dropdown-workspace-switcher {
+    margin-right: 10px;
+}
+
+.dropdown-workspace-switcher .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+}
+
+.dropdown-workspace-switcher .nav-link span {
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-workspace-switcher .nav-link i.fa-building {
+    margin-right: 5px;
+}
+
+.dropdown-workspace-switcher .current-workspace-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 5px;
+}
+
+.dropdown-workspace-switcher .workspace-dropdown {
+    min-width: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.dropdown-workspace-switcher .workspace-list .dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-workspace-switcher .workspace-list .dropdown-item.active {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.dropdown-workspace-switcher .workspace-list .dropdown-item.active i {
+    color: #28a745;
+}
+
+/* Ensure the workspace switcher is properly displayed on smaller screens */
+@media (max-width: 768px) {
+    .dropdown-workspace-switcher .current-workspace-name {
+        max-width: 80px;
+    }
+} 

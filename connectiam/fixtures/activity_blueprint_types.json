@@ -1,0 +1,30 @@
+[
+ {
+  "doctype": "Activity Blueprint Type",
+  "blueprint_type": "Coffee",
+  "name": "Coffee",
+  "docstatus": 0,
+  "modified": "2024-11-18 15:37:34.235762"
+ },
+ {
+  "doctype": "Activity Blueprint Type",
+  "blueprint_type": "Cinema",
+  "name": "Cinema",
+  "docstatus": 0,
+  "modified": "2024-11-18 15:37:34.235762"
+ },
+ {
+  "doctype": "Activity Blueprint Type",
+  "blueprint_type": "Walk",
+  "name": "Walk",
+  "docstatus": 0,
+  "modified": "2024-11-18 15:37:34.235762"
+ },
+ {
+  "doctype": "Activity Blueprint Type",
+  "blueprint_type": "General",
+  "name": "General",
+  "docstatus": 0,
+  "modified": "2024-11-18 15:37:34.235762"
+ }
+] 

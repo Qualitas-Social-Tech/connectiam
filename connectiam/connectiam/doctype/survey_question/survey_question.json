@@ -1,0 +1,263 @@
+{
+ "actions": [],
+ "autoname": "format:{question_text}-{#####}",
+ "creation": "2025-09-17 19:11:24.675649",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "question_type",
+  "question_text",
+  "single_choice_options_section",
+  "option1_text",
+  "column_break_opt1",
+  "option1_value",
+  "row_break_opt2",
+  "option2_text",
+  "column_break_opt2",
+  "option2_value",
+  "row_break_opt3",
+  "option3_text",
+  "column_break_opt3",
+  "option3_value",
+  "row_break_opt4",
+  "option4_text",
+  "column_break_opt4",
+  "option4_value",
+  "section_break_usjn",
+  "single_choice_explanation_html",
+  "workspace"
+ ],
+ "fields": [
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "question_text",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Question Text",
+   "reqd": 1,
+   "set_only_once": 1,
+   "translatable": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "option1_text",
+   "fieldtype": "Data",
+   "in_preview": 1,
+   "label": "Answer Option 1",
+   "mandatory_depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "set_only_once": 1,
+   "translatable": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "default": "0",
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\" && doc.option1_text",
+   "fieldname": "option1_value",
+   "fieldtype": "Int",
+   "in_preview": 1,
+   "label": "Answer Option 1 Value"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "column_break_opt1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "row_break_opt2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "option2_text",
+   "fieldtype": "Data",
+   "in_preview": 1,
+   "label": "Answer Option 2",
+   "mandatory_depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "set_only_once": 1,
+   "translatable": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "default": "0",
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\" && doc.option2_text",
+   "fieldname": "option2_value",
+   "fieldtype": "Int",
+   "in_preview": 1,
+   "label": "Answer Option 2 Value"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "column_break_opt2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "row_break_opt3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "option3_text",
+   "fieldtype": "Data",
+   "in_preview": 1,
+   "label": "Answer Option 3",
+   "set_only_once": 1,
+   "translatable": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "default": "0",
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\" && doc.option3_text",
+   "fieldname": "option3_value",
+   "fieldtype": "Int",
+   "in_preview": 1,
+   "label": "Answer Option 3 Value"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "column_break_opt3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "row_break_opt4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "option4_text",
+   "fieldtype": "Data",
+   "in_preview": 1,
+   "label": "Answer Option 4",
+   "set_only_once": 1,
+   "translatable": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "default": "0",
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\" && doc.option4_text",
+   "fieldname": "option4_value",
+   "fieldtype": "Int",
+   "in_preview": 1,
+   "label": "Answer Option 4 Value"
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "column_break_opt4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "question_type",
+   "fieldtype": "Select",
+   "in_preview": 1,
+   "label": "Question Type",
+   "options": "\nSingle Choice",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "single_choice_explanation_html",
+   "fieldtype": "HTML",
+   "label": "Value calculation"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "depends_on": "eval:doc.question_type && doc.question_type == \"Single Choice\"",
+   "fieldname": "single_choice_options_section",
+   "fieldtype": "Section Break",
+   "label": "Single Choice Options"
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "section_break_usjn",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-28 12:50:33.573905",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Survey Question",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "question_text",
+ "translated_doctype": 1
+}

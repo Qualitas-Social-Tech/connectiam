@@ -1,0 +1,74 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 class="card-title mb-4">Iniciar sesión en Connectiam</h3>
+                    
+                    <div id="app-launch-section">
+                        <p class="text-muted mb-3">Intentando abrir la aplicación...</p>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                    
+                    <div id="web-login-section" style="display: none;">
+                        <p class="text-muted mb-3">¿No se abrió la aplicación?</p>
+                        <button class="btn btn-primary btn-lg" onclick="tryOpenApp()">
+                            <i class="fas fa-mobile-alt me-2"></i>
+                            Abrir en la aplicación
+                        </button>
+                        <hr class="my-4">
+                        <p class="text-muted">O continúa en el navegador:</p>
+                        <button class="btn btn-outline-secondary" onclick="continueInBrowser()">
+                            Continuar en el navegador
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// App scheme for deep linking
+const APP_SCHEME = '{{ app_scheme }}';
+const TOKEN = '{{ token }}';
+
+// Try to open app immediately
+function tryOpenApp() {
+    const appUrl = `${APP_SCHEME}://login?token=${TOKEN}`;
+    window.location.href = appUrl;
+}
+
+// Continue in browser (web login)
+function continueInBrowser() {
+    // Redirect to the API endpoint for web login
+    window.location.href = `/api/method/connectiam.api.phone_login.verify_login_link?token=${TOKEN}`;
+}
+
+// Auto-launch app on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Try to open app first
+    tryOpenApp();
+    
+    // Show web fallback after 3 seconds
+    setTimeout(function() {
+        document.getElementById('app-launch-section').style.display = 'none';
+        document.getElementById('web-login-section').style.display = 'block';
+    }, 3000);
+});
+
+// Listen for page visibility changes (user came back from app)
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        // User returned to browser, show web option
+        document.getElementById('app-launch-section').style.display = 'none';
+        document.getElementById('web-login-section').style.display = 'block';
+    }
+});
+</script>
+{% endblock %} 

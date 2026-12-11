@@ -1,0 +1,44 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Marital Status",
+  "marital_status": "6 - Widowed",
+  "modified": "2024-10-25 13:51:34.975127",
+  "name": "6 - Widowed"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Marital Status",
+  "marital_status": "5 - Divorced",
+  "modified": "2024-10-25 13:51:35.233611",
+  "name": "5 - Divorced"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Marital Status",
+  "marital_status": "4 - Separated",
+  "modified": "2024-10-25 13:51:35.235832",
+  "name": "4 - Separated"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Marital Status",
+  "marital_status": "3 - Married",
+  "modified": "2024-10-25 13:51:35.238451",
+  "name": "3 - Married"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Marital Status",
+  "marital_status": "2 - Domestic Partnership",
+  "modified": "2024-10-25 13:51:35.240906",
+  "name": "2 - Domestic Partnership"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Marital Status",
+  "marital_status": "1 - Single",
+  "modified": "2024-10-25 13:51:35.243111",
+  "name": "1 - Single"
+ }
+]

@@ -1,0 +1,268 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{display_name}-{#####}",
+ "creation": "2024-10-22 13:15:01.254473",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tb_details",
+  "sb_contact_info",
+  "display_name",
+  "description",
+  "email_address",
+  "doesnt_have_email",
+  "phone_number",
+  "image",
+  "workspace",
+  "location_section",
+  "phys_address",
+  "municipality",
+  "accessibility",
+  "accessibility_notes",
+  "sb_general_info",
+  "agent_type",
+  "contribution_type",
+  "services_list",
+  "resources_list",
+  "tb_beneficiaries",
+  "sb_beneficiaries",
+  "num_benef",
+  "participating_beneficiaries",
+  "tb_activities",
+  "num_activities",
+  "offered_activities"
+ ],
+ "fields": [
+  {
+   "fieldname": "display_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "municipality",
+   "fieldtype": "Link",
+   "label": "Municipality",
+   "options": "Municipality",
+   "reqd": 1
+  },
+  {
+   "fieldname": "phys_address",
+   "fieldtype": "Data",
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
+  },
+  {
+   "depends_on": "eval:doc.doesnt_have_email == 0",
+   "fieldname": "email_address",
+   "fieldtype": "Data",
+   "label": "E-mail",
+   "mandatory_depends_on": "eval:doc.doesnt_have_email == 0"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Phone",
+   "label": "Phone number"
+  },
+  {
+   "fieldname": "sb_general_info",
+   "fieldtype": "Section Break",
+   "label": "Contributions"
+  },
+  {
+   "fieldname": "sb_contact_info",
+   "fieldtype": "Section Break",
+   "label": "General information"
+  },
+  {
+   "fieldname": "sb_beneficiaries",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "participating_beneficiaries",
+   "fieldtype": "Table",
+   "is_virtual": 1,
+   "label": "Participating beneficiaries",
+   "options": "Child Beneficiary - CA Activity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent_type",
+   "fieldtype": "Link",
+   "label": "Community Agent type",
+   "options": "Community Agent Type"
+  },
+  {
+   "fieldname": "contribution_type",
+   "fieldtype": "Link",
+   "label": "Contribution type",
+   "options": "Contribution Type"
+  },
+  {
+   "fieldname": "services_list",
+   "fieldtype": "Table MultiSelect",
+   "label": "Services",
+   "options": "Child Service"
+  },
+  {
+   "fieldname": "resources_list",
+   "fieldtype": "Table MultiSelect",
+   "label": "Resources",
+   "options": "Child Resource"
+  },
+  {
+   "fieldname": "num_benef",
+   "fieldtype": "Data",
+   "is_virtual": 1,
+   "label": "Number of participating beneficiaries",
+   "read_only": 1
+  },
+  {
+   "fieldname": "num_activities",
+   "fieldtype": "Data",
+   "is_virtual": 1,
+   "label": "Number of activities",
+   "read_only": 1
+  },
+  {
+   "fieldname": "offered_activities",
+   "fieldtype": "Table",
+   "is_virtual": 1,
+   "label": "Offered activities",
+   "options": "Child CA Activity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tb_details",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "tb_beneficiaries",
+   "fieldtype": "Tab Break",
+   "label": "Beneficiaries"
+  },
+  {
+   "fieldname": "tb_activities",
+   "fieldtype": "Tab Break",
+   "label": "Activities"
+  },
+  {
+   "default": "0",
+   "fieldname": "doesnt_have_email",
+   "fieldtype": "Check",
+   "label": "Doesn't have e-mail"
+  },
+  {
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "depends_on": "accessibility",
+   "fieldname": "accessibility_notes",
+   "fieldtype": "Small Text",
+   "label": "Accessibility Notes"
+  },
+  {
+   "default": "0",
+   "fieldname": "accessibility",
+   "fieldtype": "Check",
+   "label": "Accessibility"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image",
+   "make_attachment_public": 1
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-16 18:57:20.773683",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Community Agent",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,22 @@
+.page-content {
+	padding: 20px;
+}
+
+#fullcalendar {
+	margin-top: 20px;
+}
+
+.filter-list {
+	margin-bottom: 20px;
+	padding: 10px;
+	background-color: #f8f9fa;
+	border-radius: 5px;
+}
+
+.filteritem {
+	margin-right: 20px;
+}
+
+.filteritem input[type="checkbox"] {
+	margin-right: 8px;
+} 

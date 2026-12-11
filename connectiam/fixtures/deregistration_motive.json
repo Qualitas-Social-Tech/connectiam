@@ -1,0 +1,44 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Deregistration Motive",
+  "modified": "2024-11-20 12:18:31.683439",
+  "motive": "Other",
+  "name": "Other"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Deregistration Motive",
+  "modified": "2024-11-12 16:31:11.181535",
+  "motive": "Health issues",
+  "name": "Health issues"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Deregistration Motive",
+  "modified": "2024-11-12 16:31:38.781357",
+  "motive": "Lack of mobility",
+  "name": "Lack of mobility"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Deregistration Motive",
+  "modified": "2024-11-12 16:32:03.185353",
+  "motive": "Lack of motivation",
+  "name": "Lack of motivation"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Deregistration Motive",
+  "modified": "2024-11-12 16:32:19.372735",
+  "motive": "No sense of belonging",
+  "name": "No sense of belonging"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Deregistration Motive",
+  "modified": "2024-11-12 16:32:27.916161",
+  "motive": "Others",
+  "name": "Others"
+ }
+]

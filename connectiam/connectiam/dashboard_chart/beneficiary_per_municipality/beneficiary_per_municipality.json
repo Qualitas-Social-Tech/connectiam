@@ -1,0 +1,40 @@
+{
+ "based_on": "",
+ "chart_name": "Beneficiary per Municipality",
+ "chart_type": "Group By",
+ "creation": "2024-10-28 13:58:00.082663",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Beneficiary",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[]",
+ "group_by_based_on": "municipality",
+ "group_by_type": "Count",
+ "idx": 1,
+ "is_public": 0,
+ "is_standard": 1,
+ "last_synced_on": "2024-10-28 14:01:40.063025",
+ "modified": "2025-06-04 13:47:57.592221",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Beneficiary per Municipality",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "parent_document_type": "",
+ "roles": [
+  {
+   "role": "Coordinator"
+  },
+  {
+   "role": "Connectia'm Administrator"
+  }
+ ],
+ "source": "",
+ "time_interval": "Yearly",
+ "timeseries": 0,
+ "timespan": "Last Year",
+ "type": "Pie",
+ "use_report_chart": 0,
+ "value_based_on": "",
+ "y_axis": []
+}

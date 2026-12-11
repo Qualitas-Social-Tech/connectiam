@@ -1,0 +1,2090 @@
+{
+  "name": "Connectia'm Bots",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "raven-new-message",
+        "authentication": "headerAuth",
+        "options": {
+          "allowedOrigins": "https://connectiam.example.com/,"
+        }
+      },
+      "id": "cc1a90d3-2c82-43ee-895b-ffa78dbe568b",
+      "name": "Raven new message",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1776,
+        1728
+      ],
+      "webhookId": "4affc013-bb36-406a-b68f-fa7f442d0ea9",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Connectia'm Bot n8n webhook token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "f2300a74-5759-463b-9ea7-aafa102d4347",
+      "name": "Window Buffer Memory2",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        1936
+      ]
+    },
+    {
+      "parameters": {
+        "content": "##  Connectia'm AI flow",
+        "height": 260,
+        "width": 940,
+        "color": 5
+      },
+      "id": "259042a5-9d88-4fec-a276-d017ca5bf403",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1824,
+        1632
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://connectiam.example.com/api/method/connectiam.api.raven_ai_bot.check_bot_channel_membership",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel_id",
+              "value": "={{ $json.body.channel_id }}"
+            },
+            {
+              "name": "owner",
+              "value": "={{ $json.body.owner }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "699f24b0-5917-4e5b-aa93-388480dccc85",
+      "name": "check if bot channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1520,
+        1728
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Frappe admin token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f1aef3a4-8482-41ef-a48d-ec2ba71bb2f6",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        2272
+      ],
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "dd570253-0b5e-4d13-b94f-bcf0f6039e99",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        2464
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# Organization 2 Volunteer AI",
+        "height": 460,
+        "width": 900,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        1616
+      ],
+      "typeVersion": 1,
+      "id": "8e2ef82c-5586-4739-9311-e933acc20b0e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# Organization 2 Beneficiary AI\n",
+        "height": 500,
+        "width": 900,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        2128
+      ],
+      "typeVersion": 1,
+      "id": "d1f19017-824c-400b-8112-7048359fd103",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {}
+      },
+      "id": "5b1896c6-cea8-4023-8fe8-efa0e650de4a",
+      "name": "OpenAI Chat Model3",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        160,
+        1392
+      ],
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "02afd306-bbc3-4d60-a547-99b5e33e0eed",
+      "name": "Window Buffer Memory3",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://mcp.example.com/sse",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "get_document",
+          "list_documents",
+          "get_doctype_schema",
+          "find_doctypes"
+        ],
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        2672
+      ],
+      "id": "765211f4-072a-4b5d-a5f7-eeb1d6bedd2b",
+      "name": "MCP Client2",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Frappe admin token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Organization 2 Coordinator AI",
+        "height": 464,
+        "width": 900,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        1088
+      ],
+      "typeVersion": 1,
+      "id": "3fc3ed4b-fc02-46b7-9df9-33d0f962123d",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 15
+      },
+      "id": "0d1481ee-0378-465a-a26d-337715396da2",
+      "name": "Window Buffer Memory4",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://connectiam.example.com/api/method/raven.api.raven_message.send_message",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel_id",
+              "value": "={{ $('Raven new message').item.json.body.channel_id }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a64eb654-12c7-4c4f-8539-8dc04d85ea0c",
+      "name": "respond in channel3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        416
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Connectia'm Bot credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Activity Channel AI",
+        "height": 440,
+        "width": 1160,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "cce88ded-6ac3-43a6-a644-a3c63b122585",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "6bf15cd9-a390-4f79-8f37-bedb504beaaa",
+              "leftValue": "={{ $json.message.success }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cdb5b70d-73cd-433a-bdd1-587833481984",
+      "name": "is bot in channel and is DM",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        -848,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "5ec4eb87-9d28-4be5-8b30-57d05480ed87",
+              "leftValue": "={{ $json.message.channel_type }}",
+              "rightValue": "direct_message",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4ff4c6a1-3545-4835-993e-6da5ab68962e",
+      "name": "is DM",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        -1056,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "6bf15cd9-a390-4f79-8f37-bedb504beaaa",
+              "leftValue": "={{ $json.message.channel_type }}",
+              "rightValue": "channel",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "34b12725-85c9-43bf-820f-57ac7fe02af2",
+              "leftValue": "={{ $json.message.activity }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "30f217f3-ed53-428c-b6c4-e2852cc4dc34",
+      "name": "is activity channel",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        -736,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=activity: {{ JSON.stringify($json.message.activity) }}\ncurrent datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant in an activity channel. Encourage participation and remind people when the activity is about to start.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "f8c03799-4251-4732-86bd-b810cbbb3728",
+      "name": "Activity dinamization AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        544,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "6bf15cd9-a390-4f79-8f37-bedb504beaaa",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "assistent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "34b12725-85c9-43bf-820f-57ac7fe02af2",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "Assistent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "d75dffde-3b5c-4407-853f-b6d34bee3183",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "asistent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "05ddd9ae-6bd3-473b-b18c-0a1f36477129",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "Asistent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "10d13580-d3df-4e8b-b932-1b23e75fef9e",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "asisten",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "170cc219-a18e-4cfe-8b78-b037ba62ce3d",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "assistent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1e1d24e0-aed5-4287-85cb-d6821e7907ea",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "asistente",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "15cda16c-ad01-4f42-aa42-3fbc414a7a88",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "assistente",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "dc60a22d-603c-4ee3-bc48-da179ae78b75",
+              "leftValue": "={{ $('Raven new message').item.json.body.content }}",
+              "rightValue": "Asistente",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "2fb07c0e-13bf-44c7-a673-91c1e7b0f0a5",
+      "name": "assistent mentioned",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "5ec4eb87-9d28-4be5-8b30-57d05480ed87",
+              "leftValue": "={{ $json.message.success }}",
+              "rightValue": "direct_message",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0a1f37ed-7962-44e3-bbb5-6a0d5ae4c1c4",
+      "name": "success?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        -1328,
+        1728
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/moderations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "omni-moderation-latest"
+            },
+            {
+              "name": "input",
+              "value": "={{ $('Raven new message').item.json.body.content }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        176,
+        -160
+      ],
+      "id": "798cf241-f038-4c7a-acbf-8d6b1bf7e974",
+      "name": "OpenAI moderation",
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "6bf15cd9-a390-4f79-8f37-bedb504beaaa",
+              "leftValue": "={{ $json.results[0].flagged }}",
+              "rightValue": "assistent",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "4389b004-d724-4db8-b202-bcc4cbe76a28",
+      "name": "flagged",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# Moderation in groups",
+        "height": 440,
+        "width": 1340,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "23ae83e0-831f-49ac-afee-e498a645d770",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 15
+      },
+      "id": "99ba9437-f031-43da-9a53-35c8136cf56a",
+      "name": "Window Buffer Memory5",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        864,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://connectiam.example.com/api/method/raven.api.raven_message.send_message",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel_id",
+              "value": "={{ $('Raven new message').item.json.body.channel_id }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3d7d78d0-b8ee-411a-9199-d3548eb3a957",
+      "name": "respond in channel4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1216,
+        -176
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Connectia'm Bot credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\nactivity: {{ JSON.stringify($('check if bot channel').item.json.message.activity) }}\nmoderation result: {{ JSON.stringify($('OpenAI moderation').item.json.results[0]) }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm moderator for activity channels. The message above was flagged; reply briefly and respectfully, asking the user to keep the conversation appropriate.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "a6e107a4-4f89-4278-bb4f-6b8f74336a75",
+      "name": "moderation",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        768,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        240,
+        208
+      ],
+      "id": "013d821b-2b86-445a-b5ca-eb3ee889b0b2",
+      "name": "Merge moderation"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "7ba4feed-6293-43a1-bb3c-0ebca0ae00c3",
+      "name": "Window Buffer Memory1",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        3120
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "157b5b54-ac12-42c3-987c-a0259a069945",
+      "name": "Window Buffer Memory6",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        3664
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# Organization 3 Dynamizer AI",
+        "height": 460,
+        "width": 900,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        3344
+      ],
+      "typeVersion": 1,
+      "id": "65e70bde-8828-48c2-a8d7-68eeb2eb2e8b",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for program participants.\nUse the get_activities tool for any question about activities; never invent activities.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "df55a10f-317f-4239-88ac-07cf109252b8",
+      "name": "Organization 3 Beneficiary AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        256,
+        2880
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for activity facilitators.\nUse the get_activities tool for any question about activities; never invent activities.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "bdf2a86b-4b38-4078-b445-a511d8150421",
+      "name": "Organization 3 Dynamizer AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        288,
+        3424
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for beneficiaries.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "cbb9c980-9597-4fb2-9844-b542c9e94091",
+      "name": "Organization 2 Beneficiary AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        256,
+        2224
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for volunteers.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "84254119-8588-44be-aa5d-9b6a2a811514",
+      "name": "Organization 2 Volunteer AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        288,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for coordinators. Explain how to use the platform in simple terms.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "b0d50e74-0a9f-4fc6-b310-fc7f694f24c7",
+      "name": "Organization 2 Coordination AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        256,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "06c04f44-e3b1-4134-98f4-d55f67ca874d",
+      "name": "Window Buffer Memory7",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        4192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# Organization 3 Referent AI",
+        "height": 460,
+        "width": 900,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        3872
+      ],
+      "typeVersion": 1,
+      "id": "9d0346bd-3537-48c8-86b3-84f01f04a882",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for referents.\nUse the get_activities tool for any question about activities; never invent activities.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "4242a19f-1bed-4aac-8b74-da83c00d6837",
+      "name": "Organization 3 Referent AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        288,
+        3952
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "a489bc6c-3ff6-4f5b-951d-d925a1f1c958",
+      "name": "OpenAI Chat Model8",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        4384
+      ],
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Raven new message').item.json.body.channel_id }}",
+        "contextWindowLength": 10
+      },
+      "id": "20b57616-266a-42bf-a7cf-84271785f041",
+      "name": "Window Buffer Memory8",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        4720
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# Organization 3 Manager AI",
+        "height": 460,
+        "width": 900,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        4400
+      ],
+      "typeVersion": 1,
+      "id": "1c646e9e-a43d-475a-868b-c19107c2cf67",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Raven new message').item.json.body.content }}",
+        "options": {
+          "systemMessage": "=current datetime: {{ $now }}\nuser's nickname: {{ $('check if bot channel').item.json.message.owner_nickname }}\n\nPLACEHOLDER PROMPT: replace this with your own instructions for this assistant.\n\nYou are the Connectia'm assistant for program managers.\nUse the get_activities tool for any question about activities; never invent activities.\nReply in the user's language. Format replies as simple HTML (<p> <br> <strong> <em> <ul> <li>); markdown is not supported."
+        }
+      },
+      "id": "24734449-0a89-4a34-862b-402be5f6eb77",
+      "name": "Organization 3 Manager AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        288,
+        4480
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f98f018c-9aaf-4dfa-96e3-e64b73e08d30",
+                    "leftValue": "={{ $json.message.owner_connectiam_workspaces }}",
+                    "rightValue": "ORGANIZATION_2_WORKSPACE_ID",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Organization 2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.owner_connectiam_workspaces }}",
+                    "rightValue": "ORGANIZATION_3_WORKSPACE_ID",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    },
+                    "id": "0f3dfce8-da24-441f-9ed7-f6a3c565f278"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Organization 3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "712e582b-6181-4058-82c8-4af1df5a0f17",
+                    "leftValue": "={{ $json.message.owner_connectiam_workspaces }}",
+                    "rightValue": "ORGANIZATION_1_WORKSPACE_ID",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Organization 1"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -592,
+        1696
+      ],
+      "id": "b1dbb3aa-dbd6-4bac-9040-c820f4545538",
+      "name": "workspace"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bd83f3a8-b3be-4aee-b61a-354d2e0fe2c6",
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Beneficiary",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Beneficiary AI"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f98f018c-9aaf-4dfa-96e3-e64b73e08d30",
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Dynamizer",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Dynamizer AI"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "490718b8-8330-4dfd-a231-9cf958792a70",
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Referent",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Referent AI"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Manager",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    },
+                    "id": "0f3dfce8-da24-441f-9ed7-f6a3c565f278"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Manager AI"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -352,
+        3008
+      ],
+      "id": "68f5a3c0-34a3-4d3b-a656-f6718ba899d5",
+      "name": "organization 3 roles"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Coordinator",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    },
+                    "id": "0f3dfce8-da24-441f-9ed7-f6a3c565f278"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Coordinator AI"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f98f018c-9aaf-4dfa-96e3-e64b73e08d30",
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Volunteer",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Volunteer AI"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bd83f3a8-b3be-4aee-b61a-354d2e0fe2c6",
+                    "leftValue": "={{ $json.message.owner_roles }}",
+                    "rightValue": "Beneficiary",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Beneficiary AI"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": 2
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -336,
+        1520
+      ],
+      "id": "39689078-7f96-4830-994e-2bcc5aebbd7f",
+      "name": "organization 2 roles"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Returns a list of activities/events in the system in json format.\n",
+        "url": "https://connectiam.example.com/api/method/connectiam.api.activity_api.get_activities",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        4736
+      ],
+      "id": "ada0eb5e-7e62-4b26-97df-a2d185c8b985",
+      "name": "get_activities",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Activities tool user"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Organization 3 Beneficiary AI\n",
+        "height": 500,
+        "width": 900,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        2784
+      ],
+      "typeVersion": 1,
+      "id": "eff5d254-cc9b-4573-a4c4-9343fa9a3545",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# Organization 3",
+        "height": 80,
+        "width": 3220,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -544,
+        2672
+      ],
+      "typeVersion": 1,
+      "id": "f8eec463-9d31-44cb-a2fe-8c0210f0021c",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "# Organization 2",
+        "height": 80,
+        "width": 3220,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -512,
+        896
+      ],
+      "typeVersion": 1,
+      "id": "562073ae-aebe-4535-8aa4-09d0209ea849",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "model": "mistral-medium-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        4384
+      ],
+      "id": "8499f03d-75b9-45c1-aa7d-b5606611b6a1",
+      "name": "Mistral Cloud Chat Model",
+      "credentials": {
+        "mistralCloudApi": {
+          "name": "Mistral organization 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Get input data object, assuming single item input\nconst inputText = $input.item.json.output || \"\";\n\n// Truncate to 4000 characters\nconst truncAmount = 3000;\nconst truncatedText = inputText.length > truncAmount ? inputText.substring(0, truncAmount) : inputText;\n\n// Return truncated text as output\nreturn {\n  json: {\n    output: truncatedText,\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        3584
+      ],
+      "id": "6235ac27-830d-4b2b-bd15-6c95df8c6093",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "model": "mistral-small-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        2256
+      ],
+      "id": "a1c96e8a-fb6e-4e1a-8878-c3d9088a10ac",
+      "name": "Mistral Cloud Chat Model1",
+      "credentials": {
+        "mistralCloudApi": {
+          "name": "Mistral organization 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://connectiam.example.com/api/method/raven.api.raven_message.send_message",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel_id",
+              "value": "={{ $('Raven new message').item.json.body.channel_id }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            },
+            {
+              "name": "channel_id",
+              "value": "={{ $('Raven new message').item.json.body.channel_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "01fe5695-003a-4f0f-acf4-bf2456b1fa16",
+      "name": "respond in channel5",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1456,
+        3344
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Connectia'm Bot credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://connectiam.example.com/api/method/raven.api.raven_message.send_message",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel_id",
+              "value": "={{ $('Raven new message').item.json.body.channel_id }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            },
+            {
+              "name": "channel_id",
+              "value": "={{ $('Raven new message').item.json.body.channel_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b52606be-0a55-4f2c-917f-ef78c8eec356",
+      "name": "respond in channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1136,
+        1728
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Connectia'm Bot credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "mistral-medium-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        0,
+        592
+      ],
+      "id": "cca15160-876f-4ed0-9d48-66d8b02e46fa",
+      "name": "Mistral Cloud Chat Model2",
+      "credentials": {
+        "mistralCloudApi": {
+          "name": "Mistral shared"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Window Buffer Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 2 Volunteer AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Raven new message": {
+      "main": [
+        [
+          {
+            "node": "check if bot channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check if bot channel": {
+      "main": [
+        [
+          {
+            "node": "success?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 2 Beneficiary AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Window Buffer Memory3": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 2 Coordination AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client2": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Window Buffer Memory4": {
+      "ai_memory": [
+        [
+          {
+            "node": "Activity dinamization AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is bot in channel and is DM": {
+      "main": [
+        [
+          {
+            "node": "workspace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is DM": {
+      "main": [
+        [
+          {
+            "node": "is bot in channel and is DM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "is activity channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is activity channel": {
+      "main": [
+        [
+          {
+            "node": "assistent mentioned",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI moderation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Activity dinamization AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "assistent mentioned": {
+      "main": [
+        [
+          {
+            "node": "Merge moderation",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        []
+      ]
+    },
+    "success?": {
+      "main": [
+        [
+          {
+            "node": "is DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI moderation": {
+      "main": [
+        [
+          {
+            "node": "flagged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory5": {
+      "ai_memory": [
+        [
+          {
+            "node": "moderation",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "flagged": {
+      "main": [
+        [
+          {
+            "node": "moderation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge moderation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "moderation": {
+      "main": [
+        [
+          {
+            "node": "respond in channel4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge moderation": {
+      "main": [
+        [
+          {
+            "node": "Activity dinamization AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 3 Beneficiary AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory6": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 3 Dynamizer AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 3 Beneficiary AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 3 Dynamizer AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 2 Beneficiary AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 2 Volunteer AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 2 Coordination AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory7": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 3 Referent AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 3 Referent AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model8": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Window Buffer Memory8": {
+      "ai_memory": [
+        [
+          {
+            "node": "Organization 3 Manager AI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization 3 Manager AI": {
+      "main": [
+        [
+          {
+            "node": "respond in channel5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "workspace": {
+      "main": [
+        [],
+        [
+          {
+            "node": "organization 3 roles",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "organization 2 roles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "organization 3 roles": {
+      "main": [
+        [
+          {
+            "node": "Organization 3 Beneficiary AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Organization 3 Dynamizer AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Organization 3 Referent AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Organization 3 Manager AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "organization 2 roles": {
+      "main": [
+        [
+          {
+            "node": "Organization 2 Coordination AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Organization 2 Volunteer AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Organization 2 Beneficiary AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_activities": {
+      "ai_tool": [
+        [
+          {
+            "node": "Organization 3 Referent AI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Organization 3 Manager AI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Organization 3 Beneficiary AI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Organization 3 Dynamizer AI",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Organization 3 Manager AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Organization 3 Referent AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Organization 3 Dynamizer AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Organization 3 Beneficiary AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        []
+      ]
+    },
+    "Mistral Cloud Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Organization 2 Beneficiary AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Organization 2 Volunteer AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Organization 2 Coordination AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Activity dinamization AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "moderation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
