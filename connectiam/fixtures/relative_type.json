@@ -1,0 +1,86 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-11-19 16:08:19.411194",
+  "name": "Son or Daughter",
+  "relative_type": "Son or Daughter"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.260568",
+  "name": "Nobody",
+  "relative_type": "Nobody"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.107291",
+  "name": "Cousin",
+  "relative_type": "Cousin"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.251470",
+  "name": "Brother or Sister",
+  "relative_type": "Brother or Sister"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.253955",
+  "name": "Nephew or Niece",
+  "relative_type": "Nephew or Niece"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.256506",
+  "name": "Partner",
+  "relative_type": "Partner"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.266441",
+  "name": "Son/Daughter",
+  "relative_type": "Son/Daughter"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.269987",
+  "name": "Mother",
+  "relative_type": "Mother"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.273260",
+  "name": "Father",
+  "relative_type": "Father"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.248796",
+  "name": "Brother-in-law or Sister-in-law",
+  "relative_type": "Brother-in-law or Sister-in-law"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.258538",
+  "name": "Friend",
+  "relative_type": "Friend"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Relative Type",
+  "modified": "2024-10-25 13:35:08.263063",
+  "name": "Neighbor",
+  "relative_type": "Neighbor"
+ }
+]

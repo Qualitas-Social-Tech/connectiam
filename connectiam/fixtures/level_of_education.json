@@ -1,0 +1,44 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Level of Education",
+  "education_level": "5 - Bachelor's Degree",
+  "modified": "2024-10-25 13:42:59.079183",
+  "name": "5 - Bachelor's Degree"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Level of Education",
+  "education_level": "3 - Secondary Education",
+  "modified": "2024-10-25 13:42:59.287795",
+  "name": "3 - Secondary Education"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Level of Education",
+  "education_level": "1 - No Formal Education",
+  "modified": "2024-10-25 13:42:59.292348",
+  "name": "1 - No Formal Education"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Level of Education",
+  "education_level": "6 - Other",
+  "modified": "2024-11-12 18:33:07.651827",
+  "name": "6 - Other"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Level of Education",
+  "education_level": "4 - Diploma",
+  "modified": "2025-03-20 12:19:30.098883",
+  "name": "4 - Diploma"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Level of Education",
+  "education_level": "2 - Primary Education",
+  "modified": "2024-10-25 13:42:59.290115",
+  "name": "2 - Primary Education"
+ }
+]

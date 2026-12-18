@@ -1,0 +1,30 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "ID Document Type",
+  "modified": "2024-10-25 13:27:50.300948",
+  "name": "Passport",
+  "tipus": "Passport"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "ID Document Type",
+  "modified": "2023-01-26 15:46:01.130989",
+  "name": "NIE",
+  "tipus": "NIE"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "ID Document Type",
+  "modified": "2023-01-26 15:45:53.318103",
+  "name": "Passaport",
+  "tipus": "Passaport"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "ID Document Type",
+  "modified": "2023-01-26 15:45:39.488427",
+  "name": "DNI",
+  "tipus": "DNI"
+ }
+]

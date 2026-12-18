@@ -1,0 +1,51 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Prefer not to say",
+  "modified": "2025-02-18 12:55:47.784017",
+  "name": "Prefer not to say"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Other",
+  "modified": "2025-02-18 12:55:56.092696",
+  "name": "Other"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Transgender man",
+  "modified": "2025-02-18 12:57:13.072977",
+  "name": "Transgender man"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Transgender woman",
+  "modified": "2025-02-18 12:57:23.273874",
+  "name": "Transgender woman"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Non-binary",
+  "modified": "2025-02-18 12:57:47.237584",
+  "name": "Non-binary"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Woman",
+  "modified": "2025-02-18 12:58:04.384999",
+  "name": "Woman"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "User Gender",
+  "gender": "Man",
+  "modified": "2025-02-18 12:57:57.224481",
+  "name": "Man"
+ }
+]

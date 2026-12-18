@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{title}-{#####}",
+ "creation": "2024-11-26 15:52:15.509000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "workspace",
+  "questions_section",
+  "question1",
+  "question2",
+  "question3",
+  "question4",
+  "question5",
+  "question6",
+  "question7",
+  "question8",
+  "question9",
+  "question10",
+  "question11",
+  "question12",
+  "question13",
+  "question14",
+  "question15",
+  "question16",
+  "question17",
+  "question18",
+  "question19",
+  "question20",
+  "alarm_section",
+  "enable_alarm",
+  "threshold_condition",
+  "threshold"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1,
+   "translatable": 1
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "questions_section",
+   "fieldtype": "Section Break",
+   "label": "Questions"
+  },
+  {
+   "fieldname": "question1",
+   "fieldtype": "Link",
+   "label": "Question 1",
+   "link_filters": "[[\"Survey Question\",\"name\",\"=\",\"-1ab\"]]",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question2",
+   "fieldtype": "Link",
+   "label": "Question 2",
+   "link_filters": "[[\"Survey Question\",\"name\",\"=\",\"-1ab\"]]",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question3",
+   "fieldtype": "Link",
+   "label": "Question 3",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question4",
+   "fieldtype": "Link",
+   "label": "Question 4",
+   "link_filters": "[[\"Survey Question\",\"name\",\"=\",\"-1ab\"]]",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question5",
+   "fieldtype": "Link",
+   "label": "Question 5",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question6",
+   "fieldtype": "Link",
+   "label": "Question 6",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question7",
+   "fieldtype": "Link",
+   "label": "Question 7",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question8",
+   "fieldtype": "Link",
+   "label": "Question 8",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question9",
+   "fieldtype": "Link",
+   "label": "Question 9",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question10",
+   "fieldtype": "Link",
+   "label": "Question 10",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question11",
+   "fieldtype": "Link",
+   "label": "Question 11",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question12",
+   "fieldtype": "Link",
+   "label": "Question 12",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question13",
+   "fieldtype": "Link",
+   "label": "Question 13",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question14",
+   "fieldtype": "Link",
+   "label": "Question 14",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question15",
+   "fieldtype": "Link",
+   "label": "Question 15",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question16",
+   "fieldtype": "Link",
+   "label": "Question 16",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question17",
+   "fieldtype": "Link",
+   "label": "Question 17",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question18",
+   "fieldtype": "Link",
+   "label": "Question 18",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question19",
+   "fieldtype": "Link",
+   "label": "Question 19",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "question20",
+   "fieldtype": "Link",
+   "label": "Question 20",
+   "options": "Survey Question"
+  },
+  {
+   "fieldname": "alarm_section",
+   "fieldtype": "Section Break",
+   "label": "Alarm Configuration"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_alarm",
+   "fieldtype": "Check",
+   "label": "Send Alarm on Threshold"
+  },
+  {
+   "depends_on": "eval:doc.enable_alarm==1",
+   "fieldname": "threshold_condition",
+   "fieldtype": "Select",
+   "label": "Alarm Condition",
+   "mandatory_depends_on": "eval:doc.enable_alarm==1",
+   "options": "value <= threshold\nvalue > threshold"
+  },
+  {
+   "depends_on": "eval:doc.enable_alarm==1",
+   "fieldname": "threshold",
+   "fieldtype": "Int",
+   "label": "Threshold",
+   "mandatory_depends_on": "eval:doc.enable_alarm==1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-22 11:22:55.160924",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Survey",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "translated_doctype": 1
+}

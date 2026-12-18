@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-11 22:24:11.613684",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_participation",
+  "beneficiary",
+  "activity",
+  "status",
+  "recommended_by_user",
+  "section_attendance",
+  "attendance_status",
+  "absence_reason",
+  "attendance_marked_at",
+  "absence_poll_id",
+  "absence_poll_sent_at",
+  "absence_notified_referents_at",
+  "absence_day_notification_sent_at",
+  "section_dates",
+  "recommendation_date",
+  "acceptance_date",
+  "rejection_date",
+  "unregistration_date",
+  "reminder_sent_date",
+  "workspace",
+  "cb_participation"
+ ],
+ "fields": [
+  {
+   "collapsible": 1,
+   "fieldname": "section_participation",
+   "fieldtype": "Section Break",
+   "label": "Participation"
+  },
+  {
+   "fieldname": "beneficiary",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Beneficiary",
+   "options": "Beneficiary",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_participation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Activity",
+   "options": "Activity",
+   "reqd": 1
+  },
+  {
+   "default": "Recommended",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Recommended\nRejected\nPrescribed\nAccepted\nJoined\nUnregistered"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_attendance",
+   "fieldtype": "Section Break",
+   "label": "Attendance"
+  },
+  {
+   "default": "Unknown",
+   "fieldname": "attendance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Attendance status",
+   "options": "Absent\nAttended\nUnknown"
+  },
+  {
+   "depends_on": "eval:doc.attendance_status==\"Absent\"",
+   "fieldname": "absence_reason",
+   "fieldtype": "Select",
+   "label": "Absence reason",
+   "options": "\nIllness\nMedical appointment\nVacation\nUrgent family matter\nLegal appointments\nExceptional justified reasons"
+  },
+  {
+   "fieldname": "attendance_marked_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Attendance marked at"
+  },
+  {
+   "fieldname": "absence_poll_id",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Absence poll",
+   "options": "Raven Poll"
+  },
+  {
+   "fieldname": "absence_poll_sent_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Absence poll sent at"
+  },
+  {
+   "fieldname": "absence_notified_referents_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Absence notified to referents at"
+  },
+  {
+   "fieldname": "absence_day_notification_sent_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Absence day-later notification sent at"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_dates",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "recommendation_date",
+   "fieldtype": "Datetime",
+   "label": "Recommendation date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acceptance_date",
+   "fieldtype": "Datetime",
+   "label": "Acceptance date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejection_date",
+   "fieldtype": "Datetime",
+   "label": "Rejection date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unregistration_date",
+   "fieldtype": "Datetime",
+   "label": "Unregistration date",
+   "read_only": 1
+  },
+  {
+   "description": "Date when the reminder was sent to the beneficiary",
+   "fieldname": "reminder_sent_date",
+   "fieldtype": "Datetime",
+   "label": "Reminder sent date"
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "recommended_by_user",
+   "fieldtype": "Link",
+   "label": "Recommended by",
+   "options": "User"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-08 15:41:13.438926",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Beneficiary_Activity",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Beneficiary",
+   "select": 1,
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dynamizer",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Referent",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

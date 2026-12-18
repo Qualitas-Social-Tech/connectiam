@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:COMM-{target_type}-{#####}",
+ "creation": "2024-11-28 17:22:10.704939",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "instructions_html",
+  "information_section",
+  "target_type",
+  "target_role",
+  "target_community",
+  "target_beneficiary",
+  "workspace",
+  "message"
+ ],
+ "fields": [
+  {
+   "fieldname": "instructions_html",
+   "fieldtype": "HTML",
+   "options": "<h2>Chat Message Broadcast Document</h2><br><br><h3>Purpose</h3><br><p>This document allows you to send targeted messages to specific user roles via chat. Once this document is saved, the message will be enqueued and automatically sent in a few minutes.</p>"
+  },
+  {
+   "fieldname": "target_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Target type",
+   "options": "\nRole\nCommunity\nBeneficiary",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "description": "Send to users with the selected role in this workspace.",
+   "depends_on": "eval:doc.target_type==\"Role\"",
+   "fieldname": "target_role",
+   "fieldtype": "Link",
+   "label": "Target Role",
+   "options": "Role",
+   "reqd": 0
+  },
+  {
+   "description": "Pick a community to notify all its beneficiaries.",
+   "depends_on": "eval:doc.target_type==\"Community\"",
+   "fieldname": "target_community",
+   "fieldtype": "Link",
+   "label": "Target Community",
+   "options": "Community",
+   "reqd": 0
+  },
+  {
+   "description": "Pick a beneficiary to notify only them.",
+   "depends_on": "eval:doc.target_type==\"Beneficiary\"",
+   "fieldname": "target_beneficiary",
+   "fieldtype": "Link",
+   "label": "Target Beneficiary",
+   "options": "Beneficiary",
+   "reqd": 0
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Long Text",
+   "label": "Message",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "information_section",
+   "fieldtype": "Section Break",
+   "label": "Information"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-04 19:43:05.060356",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "General Communication",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Referent",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

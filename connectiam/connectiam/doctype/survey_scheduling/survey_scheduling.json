@@ -1,0 +1,273 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{survey}-{#####}",
+ "creation": "2025-08-08 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "workspace",
+  "survey",
+  "target_type",
+  "target_role",
+  "target_community",
+  "target_beneficiary",
+  "automated",
+  "scheduling_section",
+  "start_date",
+  "send_periodically",
+  "time_to_send",
+  "repeat__on",
+  "repeat_till",
+  "column_break_scheduling",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+  "scheduled_by",
+  "last_run_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "survey",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Survey",
+   "options": "Survey",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "target_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Target type",
+   "options": "\nRole\nCommunity\nBeneficiary",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.target_type==\"Role\"",
+   "description": "Send to users with the selected role in this workspace.",
+   "fieldname": "target_role",
+   "fieldtype": "Link",
+   "label": "Target Role",
+   "options": "Role"
+  },
+  {
+   "depends_on": "eval:doc.target_type==\"Community\"",
+   "description": "Pick a community to notify all its beneficiaries.",
+   "fieldname": "target_community",
+   "fieldtype": "Link",
+   "label": "Target Community",
+   "options": "Community"
+  },
+  {
+   "depends_on": "eval:doc.target_type==\"Beneficiary\"",
+   "description": "Pick a beneficiary to notify only them.",
+   "fieldname": "target_beneficiary",
+   "fieldtype": "Link",
+   "label": "Target Beneficiary",
+   "options": "Beneficiary"
+  },
+  {
+   "default": "0",
+   "fieldname": "automated",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Automated"
+  },
+  {
+   "fieldname": "scheduling_section",
+   "fieldtype": "Section Break",
+   "label": "Scheduling"
+  },
+  {
+   "description": "Leave blank to start immediately",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start date",
+   "options": "Today"
+  },
+  {
+   "default": "0",
+   "fieldname": "send_periodically",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Send periodically"
+  },
+  {
+   "depends_on": "eval:doc.send_periodically",
+   "fieldname": "repeat__on",
+   "fieldtype": "Select",
+   "label": "Repeat  on",
+   "mandatory_depends_on": "eval:doc.send_periodically",
+   "options": "\nDaily\nWeekly\nMonthly\nTrimestral\nYearly"
+  },
+  {
+   "fieldname": "column_break_scheduling",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "monday",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "tuesday",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "wednesday",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "thursday",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "friday",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "saturday",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.send_periodically && doc.repeat__on===\"Weekly\"",
+   "fieldname": "sunday",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "depends_on": "eval:doc.start_date || doc.send_periodically",
+   "fieldname": "time_to_send",
+   "fieldtype": "Time",
+   "label": "Time of day to send",
+   "mandatory_depends_on": "eval:doc.start_date || doc.send_periodically"
+  },
+  {
+   "depends_on": "eval:doc.send_periodically",
+   "description": "Leave blank to repeat indefinitely",
+   "fieldname": "repeat_till",
+   "fieldtype": "Date",
+   "label": "Repeat till"
+  },
+  {
+   "fieldname": "scheduled_by",
+   "fieldtype": "Link",
+   "label": "Scheduled by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_date",
+   "fieldtype": "Date",
+   "label": "Last run date",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-17 18:35:50.728117",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Survey Scheduling",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "survey",
+ "translated_doctype": 1
+}

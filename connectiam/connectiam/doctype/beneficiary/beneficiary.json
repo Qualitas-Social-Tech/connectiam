@@ -1,0 +1,486 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:{nickname}-{#####}",
+ "creation": "2023-02-16 19:38:33.644348",
+ "default_view": "List",
+ "description": "Beneficiary",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "tb_dashboard",
+  "tb_general",
+  "basic_info",
+  "program_phase",
+  "nickname",
+  "gender",
+  "dob",
+  "age_html",
+  "marital_status",
+  "level_of_education",
+  "id_document_type",
+  "id_document_number",
+  "column_break_14",
+  "lives_alone",
+  "has_a_smart_device",
+  "mobile",
+  "phone",
+  "derivation",
+  "email_address",
+  "frappe_user",
+  "workspace",
+  "image",
+  "architechtonic_barriers_section",
+  "difficulties_in_accessing_community_environments",
+  "address_section",
+  "address_line1",
+  "column_break_szenm",
+  "municipality",
+  "country",
+  "sb_map",
+  "gmaps_html",
+  "section_break_p6hkd",
+  "observations",
+  "tb_support_nw",
+  "contacts_table",
+  "tb_calendar",
+  "calendar_legend",
+  "cal",
+  "tb_activities",
+  "hobbies",
+  "hobbies_add_all_button",
+  "html_prescribe_activity",
+  "html_assigned_activities",
+  "html_recommended_activities",
+  "tb_support_plan",
+  "support_plan_text",
+  "support_plan_btn"
+ ],
+ "fields": [
+  {
+   "fieldname": "calendar_legend",
+   "fieldtype": "HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "cal",
+   "fieldtype": "HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "basic_info",
+   "fieldtype": "Section Break",
+   "label": "Details",
+   "oldfieldtype": "Section Break",
+   "options": "fa fa-user"
+  },
+  {
+   "bold": 1,
+   "fieldname": "dob",
+   "fieldtype": "Date",
+   "in_preview": 1,
+   "label": "Date of birth",
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "age_html",
+   "fieldtype": "HTML",
+   "is_virtual": 1,
+   "label": "Age",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1,
+   "report_hide": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval:doc.has_a_smart_device == \"Has a smart device\"",
+   "fieldname": "mobile",
+   "fieldtype": "Phone",
+   "label": "Mobile phone number",
+   "mandatory_depends_on": "eval:doc.has_a_smart_device == \"Has a smart device\"",
+   "no_copy": 1,
+   "options": "Phone"
+  },
+  {
+   "bold": 1,
+   "fieldname": "phone",
+   "fieldtype": "Phone",
+   "label": "Phone number",
+   "mandatory_depends_on": "eval:doc.has_a_smart_device == \"Doesn't have a smart device\"",
+   "no_copy": 1,
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_szenm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_p6hkd",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "sb_map",
+   "fieldtype": "Section Break",
+   "label": "Map"
+  },
+  {
+   "bold": 1,
+   "description": "Where the person resides",
+   "fieldname": "municipality",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Municipality",
+   "options": "Municipality",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hobbies",
+   "fieldtype": "Table MultiSelect",
+   "label": "Hobbies",
+   "options": "Child Hobby"
+  },
+  {
+   "fieldname": "hobbies_add_all_button",
+   "fieldtype": "HTML",
+   "label": "Add All Hobbies"
+  },
+  {
+   "bold": 1,
+   "fieldname": "nickname",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Nickname",
+   "no_copy": 1,
+   "oldfieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "observations",
+   "fieldtype": "Long Text",
+   "label": "Observations"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "in_preview": 1,
+   "label": "Gender",
+   "options": "User Gender",
+   "reqd": 1
+  },
+  {
+   "fieldname": "level_of_education",
+   "fieldtype": "Link",
+   "label": "Level of education",
+   "options": "Level of Education"
+  },
+  {
+   "bold": 1,
+   "fieldname": "lives_alone",
+   "fieldtype": "Select",
+   "label": "Lives alone",
+   "options": "\nYes\nNo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "id_document_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Identification document type",
+   "options": "ID Document Type"
+  },
+  {
+   "fieldname": "id_document_number",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Identification document number",
+   "unique": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "derivation",
+   "fieldtype": "Select",
+   "label": "Derivation",
+   "options": "CAP\nVolunteer\nCommunity agent\nHospital\nMunicipality\nSocial wellbeing department\nLaw enforcement\nOther entity",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "marital_status",
+   "fieldtype": "Link",
+   "label": "Marital status",
+   "options": "Marital Status",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "tb_dashboard",
+   "fieldtype": "Tab Break",
+   "label": "Dashboard",
+   "show_dashboard": 1
+  },
+  {
+   "fieldname": "tb_general",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "tb_support_nw",
+   "fieldtype": "Tab Break",
+   "label": "Support Network"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "tb_calendar",
+   "fieldtype": "Tab Break",
+   "label": "Calendar"
+  },
+  {
+   "fieldname": "tb_activities",
+   "fieldtype": "Tab Break",
+   "label": "Activities"
+  },
+  {
+   "fieldname": "html_assigned_activities",
+   "fieldtype": "HTML",
+   "label": "Assigned activities"
+  },
+  {
+   "fieldname": "html_recommended_activities",
+   "fieldtype": "HTML",
+   "label": "Recommended activities"
+  },
+  {
+   "fieldname": "html_prescribe_activity",
+   "fieldtype": "HTML",
+   "label": "Prescribe activity"
+  },
+  {
+   "fieldname": "address_line1",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "mandatory_depends_on": "eval:doc.difficulties_in_accessing_community_environments && doc.difficulties_in_accessing_community_environments.length > 0"
+  },
+  {
+   "bold": 1,
+   "default": "Spain",
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "mandatory_depends_on": "eval:doc.difficulties_in_accessing_community_environments && doc.difficulties_in_accessing_community_environments.length > 0",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gmaps_html",
+   "fieldtype": "HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contacts_table",
+   "fieldtype": "Table",
+   "label": "Contacts",
+   "options": "Child Beneficiary Contact"
+  },
+  {
+   "fieldname": "architechtonic_barriers_section",
+   "fieldtype": "Section Break",
+   "label": "Architechtonic barriers"
+  },
+  {
+   "description": "If set, it will be mandatory to introduce  the beneficiary's address in this form before saving",
+   "fieldname": "difficulties_in_accessing_community_environments",
+   "fieldtype": "Table MultiSelect",
+   "label": "Difficulties in accessing community environments",
+   "options": "Child Community Access Challenge"
+  },
+  {
+   "description": "Some tablets allow to insert a sim and be used as a phone",
+   "fieldname": "has_a_smart_device",
+   "fieldtype": "Select",
+   "label": "Has a smartphone or another smart device that uses mobile data?",
+   "options": "\nHas a smart device\nDoesn't have a smart device",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address_section",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "frappe_user",
+   "fieldtype": "Link",
+   "label": "Connectia'm user profile",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "email_address",
+   "fieldtype": "Data",
+   "label": "Email",
+   "no_copy": 1,
+   "options": "Email",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tb_support_plan",
+   "fieldtype": "Tab Break",
+   "label": "Support Plan"
+  },
+  {
+   "description": "Support plan recommendations for this beneficiary",
+   "fieldname": "support_plan_text",
+   "fieldtype": "Text Editor",
+   "label": "Support Plan"
+  },
+  {
+   "fieldname": "support_plan_btn",
+   "fieldtype": "HTML",
+   "hidden": 1,
+   "label": "Get Support Plan"
+  },
+  {
+   "bold": 1,
+   "fieldname": "program_phase",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Program Phase",
+   "options": "Program Phase"
+  }
+ ],
+ "grid_page_length": 50,
+ "icon": "fa fa-user",
+ "image_field": "image",
+ "links": [],
+ "make_attachments_public": 1,
+ "modified": "2026-12-08 18:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Beneficiary",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Referent",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Beneficiary",
+   "select": 1,
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "route": "beneficiary",
+ "row_format": "Dynamic",
+ "search_fields": "nickname",
+ "show_name_in_global_search": 1,
+ "show_preview_popup": 1,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "nickname",
+ "track_changes": 1,
+ "translated_doctype": 1
+}

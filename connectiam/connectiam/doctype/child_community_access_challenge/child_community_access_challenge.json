@@ -1,0 +1,32 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-13 11:32:38.910193",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "access_challenge"
+ ],
+ "fields": [
+  {
+   "fieldname": "access_challenge",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Community Access Challenge",
+   "options": "Community Access Challenge"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-11-14 13:04:12.356319",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Child Community Access Challenge",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

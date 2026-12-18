@@ -1,0 +1,69 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"hFZCqhX9YX\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Workspaces</b></span>\",\"col\":12}},{\"id\":\"Fyxaayvcvc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Connectiam Workspace\",\"col\":3}},{\"id\":\"uBpOyF8EWk\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Connectiam Workspace Member\",\"col\":3}},{\"id\":\"fUbHJjjgzy\",\"type\":\"header\",\"data\":{\"text\":\"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>Users &amp; Coordinators</b></span>\",\"col\":12}},{\"id\":\"z_E6jWJ44C\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"User\",\"col\":3}},{\"id\":\"LaNiT5oNjE\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Coordinator\",\"col\":3}},{\"id\":\"AQ3mANFZv1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"User\",\"col\":3}}]",
+ "creation": "2024-12-19 16:01:08.874628",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "upload-lg",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Connectia'm administration",
+ "links": [],
+ "modified": "2026-12-08 20:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Connectia'm administration",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Connectia'm Administrator"
+  }
+ ],
+ "sequence_id": 5.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Coordinator",
+   "link_to": "Coordinator",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Connectiam Workspace",
+   "link_to": "Connectiam Workspace",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Connectiam Workspace Member",
+   "link_to": "Connectiam Workspace Member",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "User",
+   "link_to": "User",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "Connectia'm administration"
+}

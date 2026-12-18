@@ -1,0 +1,29 @@
+.navbar-calendar-button {
+    margin-right: 10px;
+}
+
+.navbar-calendar-button .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar-calendar-button .nav-link span {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-calendar-button .nav-link i.fa-calendar {
+    margin-right: 6px;
+}
+
+.navbar-calendar-button .nav-link:hover {
+    background: rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+}
+
+[data-theme="dark"] .navbar-calendar-button .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+} 

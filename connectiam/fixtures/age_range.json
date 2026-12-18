@@ -1,0 +1,58 @@
+[
+ {
+  "age_range": "20 - 30",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:37:26.246759",
+  "name": "20 - 30"
+ },
+ {
+  "age_range": "30 - 40",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:37:34.235762",
+  "name": "30 - 40"
+ },
+ {
+  "age_range": "40 - 50",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:37:42.674328",
+  "name": "40 - 50"
+ },
+ {
+  "age_range": "50 - 60",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:37:50.425463",
+  "name": "50 - 60"
+ },
+ {
+  "age_range": "60 - 70",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:37:58.388503",
+  "name": "60 - 70"
+ },
+ {
+  "age_range": "70 - 80",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:38:10.529175",
+  "name": "70 - 80"
+ },
+ {
+  "age_range": "80 - 90",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:38:29.938239",
+  "name": "80 - 90"
+ },
+ {
+  "age_range": "90+",
+  "docstatus": 0,
+  "doctype": "Age Range",
+  "modified": "2024-11-18 15:38:55.975075",
+  "name": "90+"
+ }
+]

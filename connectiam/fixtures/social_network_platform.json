@@ -1,0 +1,30 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Social Network Platform",
+  "modified": "2024-11-12 17:13:59.795566",
+  "name": "X",
+  "social_network_name": "X"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Social Network Platform",
+  "modified": "2024-11-12 17:14:20.880716",
+  "name": "Tiktok",
+  "social_network_name": "Tiktok"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Social Network Platform",
+  "modified": "2024-11-12 17:14:15.059520",
+  "name": "Instagram",
+  "social_network_name": "Instagram"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Social Network Platform",
+  "modified": "2024-11-12 17:13:47.946252",
+  "name": "Facebook",
+  "social_network_name": "Facebook"
+ }
+]

@@ -1,0 +1,967 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-26 16:27:44.224621",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user_section",
+  "user_doctype",
+  "activity",
+  "column_break_wjjg",
+  "user_document",
+  "survey_section",
+  "survey",
+  "scheduled_by",
+  "workspace",
+  "dates_section",
+  "date_assigned",
+  "column_break_xdym",
+  "finished_date",
+  "answers_section",
+  "survey_status_html",
+  "question1_html",
+  "question2_html",
+  "question3_html",
+  "question4_html",
+  "question5_html",
+  "question6_html",
+  "question7_html",
+  "question8_html",
+  "question9_html",
+  "question10_html",
+  "question11_html",
+  "question12_html",
+  "question13_html",
+  "question14_html",
+  "question15_html",
+  "question16_html",
+  "question17_html",
+  "question18_html",
+  "question19_html",
+  "question20_html",
+  "hidden_questions_section",
+  "question1_text",
+  "question1",
+  "question2_text",
+  "question2",
+  "question3_text",
+  "question3",
+  "question4_text",
+  "question4",
+  "question5_text",
+  "question5",
+  "question6_text",
+  "question6",
+  "question7_text",
+  "question7",
+  "question8_text",
+  "question8",
+  "question9_text",
+  "question9",
+  "question10_text",
+  "question10",
+  "question11_text",
+  "question11",
+  "question12_text",
+  "question12",
+  "question13_text",
+  "question13",
+  "question14_text",
+  "question14",
+  "question15_text",
+  "question15",
+  "question16_text",
+  "question16",
+  "question17_text",
+  "question17",
+  "question18_text",
+  "question18",
+  "question19_text",
+  "question19",
+  "question20_text",
+  "question20",
+  "total_value",
+  "statistics_section",
+  "question1_times_sent",
+  "question2_times_sent",
+  "question3_times_sent",
+  "question4_times_sent",
+  "question5_times_sent",
+  "question6_times_sent",
+  "question7_times_sent",
+  "question8_times_sent",
+  "question9_times_sent",
+  "question10_times_sent",
+  "question11_times_sent",
+  "question12_times_sent",
+  "question13_times_sent",
+  "question14_times_sent",
+  "question15_times_sent",
+  "question16_times_sent",
+  "question17_times_sent",
+  "question18_times_sent",
+  "question19_times_sent",
+  "question20_times_sent",
+  "hidden_data_section",
+  "question1_last_sent",
+  "question2_last_sent",
+  "question3_last_sent",
+  "question4_last_sent",
+  "question5_last_sent",
+  "question6_last_sent",
+  "question7_last_sent",
+  "question8_last_sent",
+  "question9_last_sent",
+  "question10_last_sent",
+  "question11_last_sent",
+  "question12_last_sent",
+  "question13_last_sent",
+  "question14_last_sent",
+  "question15_last_sent",
+  "question16_last_sent",
+  "question17_last_sent",
+  "question18_last_sent",
+  "question19_last_sent",
+  "question20_last_sent",
+  "overdue_alert_sent",
+  "alarm_evaluated",
+  "beneficiary"
+ ],
+ "fields": [
+  {
+   "fieldname": "user_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "User doctype",
+   "options": "DocType",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "workspace",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Connectia'm Workspace",
+   "options": "Connectiam Workspace"
+  },
+  {
+   "fieldname": "user_document",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "User document",
+   "options": "user_doctype",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "beneficiary",
+   "fieldtype": "Link",
+   "label": "Beneficiary",
+   "options": "Beneficiary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "survey_section",
+   "fieldtype": "Section Break",
+   "label": "Survey"
+  },
+  {
+   "fieldname": "survey",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Survey",
+   "options": "Survey",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "scheduled_by",
+   "fieldtype": "Link",
+   "label": "Scheduled by",
+   "options": "Survey Scheduling",
+   "read_only": 1
+  },
+  {
+   "fieldname": "user_section",
+   "fieldtype": "Section Break",
+   "label": "User"
+  },
+  {
+   "fieldname": "dates_section",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "default": "Now",
+   "fieldname": "date_assigned",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Assigned on",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_date",
+   "fieldtype": "Datetime",
+   "label": "Finished answering on",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "answers_section",
+   "fieldtype": "Section Break",
+   "label": "Questions and answers"
+  },
+  {
+   "fieldname": "survey_status_html",
+   "fieldtype": "HTML",
+   "label": "Survey Status"
+  },
+  {
+   "fieldname": "question1_html",
+   "fieldtype": "HTML",
+   "label": "Question 1"
+  },
+  {
+   "fieldname": "question2_html",
+   "fieldtype": "HTML",
+   "label": "Question 2"
+  },
+  {
+   "fieldname": "question3_html",
+   "fieldtype": "HTML",
+   "label": "Question 3"
+  },
+  {
+   "fieldname": "question4_html",
+   "fieldtype": "HTML",
+   "label": "Question 4"
+  },
+  {
+   "fieldname": "question5_html",
+   "fieldtype": "HTML",
+   "label": "Question 5"
+  },
+  {
+   "fieldname": "question6_html",
+   "fieldtype": "HTML",
+   "label": "Question 6"
+  },
+  {
+   "fieldname": "question7_html",
+   "fieldtype": "HTML",
+   "label": "Question 7"
+  },
+  {
+   "fieldname": "question8_html",
+   "fieldtype": "HTML",
+   "label": "Question 8"
+  },
+  {
+   "fieldname": "question9_html",
+   "fieldtype": "HTML",
+   "label": "Question 9"
+  },
+  {
+   "fieldname": "question10_html",
+   "fieldtype": "HTML",
+   "label": "Question 10"
+  },
+  {
+   "fieldname": "question11_html",
+   "fieldtype": "HTML",
+   "label": "Question 11"
+  },
+  {
+   "fieldname": "question12_html",
+   "fieldtype": "HTML",
+   "label": "Question 12"
+  },
+  {
+   "fieldname": "question13_html",
+   "fieldtype": "HTML",
+   "label": "Question 13"
+  },
+  {
+   "fieldname": "question14_html",
+   "fieldtype": "HTML",
+   "label": "Question 14"
+  },
+  {
+   "fieldname": "question15_html",
+   "fieldtype": "HTML",
+   "label": "Question 15"
+  },
+  {
+   "fieldname": "question16_html",
+   "fieldtype": "HTML",
+   "label": "Question 16"
+  },
+  {
+   "fieldname": "question17_html",
+   "fieldtype": "HTML",
+   "label": "Question 17"
+  },
+  {
+   "fieldname": "question18_html",
+   "fieldtype": "HTML",
+   "label": "Question 18"
+  },
+  {
+   "fieldname": "question19_html",
+   "fieldtype": "HTML",
+   "label": "Question 19"
+  },
+  {
+   "fieldname": "question20_html",
+   "fieldtype": "HTML",
+   "label": "Question 20"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "hidden_questions_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Raw Question Data"
+  },
+  {
+   "fieldname": "question1",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 1 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question2",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 2 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question3",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 3 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question4",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 4 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question5",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 5 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question6",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 6 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question7",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 7 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question8",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 8 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question9",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 9 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question10",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 10 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question11",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 11 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question12",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 12 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question13",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 13 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question14",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 14 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question15",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 15 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question16",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 16 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question17",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 17 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question18",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 18 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question19",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 19 Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "question20",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 20 Answer",
+   "read_only": 1
+  },
+  {
+   "description": "Sum of numeric values for selected answers",
+   "fieldname": "total_value",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Value",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question1",
+   "fieldname": "question1_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 1 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question2",
+   "fieldname": "question2_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 2 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question3",
+   "fieldname": "question3_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 3 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question4",
+   "fieldname": "question4_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 4 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question5",
+   "fieldname": "question5_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 5 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question6",
+   "fieldname": "question6_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 6 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question7",
+   "fieldname": "question7_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 7 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question8",
+   "fieldname": "question8_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 8 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question9",
+   "fieldname": "question9_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 9 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question10",
+   "fieldname": "question10_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 10 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question11",
+   "fieldname": "question11_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 11 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question12",
+   "fieldname": "question12_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 12 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question13",
+   "fieldname": "question13_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 13 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question14",
+   "fieldname": "question14_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 14 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question15",
+   "fieldname": "question15_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 15 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question16",
+   "fieldname": "question16_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 16 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question17",
+   "fieldname": "question17_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 17 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question18",
+   "fieldname": "question18_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 18 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question19",
+   "fieldname": "question19_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 19 Text",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "survey.question20",
+   "fieldname": "question20_text",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Question 20 Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity that this survey is about",
+   "options": "Activity",
+   "read_only": 1,
+   "set_only_once": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "statistics_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Messaging Statistics"
+  },
+  {
+   "fieldname": "question1_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q1 was sent"
+  },
+  {
+   "fieldname": "question1_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question1 Last sent"
+  },
+  {
+   "fieldname": "question2_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q2 was sent"
+  },
+  {
+   "fieldname": "question2_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question2 Last sent"
+  },
+  {
+   "fieldname": "question3_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q3 was sent"
+  },
+  {
+   "fieldname": "question3_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question3 Last sent"
+  },
+  {
+   "fieldname": "question4_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q4 was sent"
+  },
+  {
+   "fieldname": "question4_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question4 Last sent"
+  },
+  {
+   "fieldname": "question5_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q5 was sent"
+  },
+  {
+   "fieldname": "question5_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question5 Last sent"
+  },
+  {
+   "fieldname": "question6_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q6 was sent"
+  },
+  {
+   "fieldname": "question6_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question6 Last sent"
+  },
+  {
+   "fieldname": "question7_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q7 was sent"
+  },
+  {
+   "fieldname": "question7_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question7 Last sent"
+  },
+  {
+   "fieldname": "question8_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q8 was sent"
+  },
+  {
+   "fieldname": "question8_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question8 Last sent"
+  },
+  {
+   "fieldname": "question9_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q9 was sent"
+  },
+  {
+   "fieldname": "question9_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question9 Last sent"
+  },
+  {
+   "fieldname": "question10_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q10 was sent"
+  },
+  {
+   "fieldname": "question11_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q11 was sent"
+  },
+  {
+   "fieldname": "question12_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q12 was sent"
+  },
+  {
+   "fieldname": "question13_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q13 was sent"
+  },
+  {
+   "fieldname": "question14_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q14 was sent"
+  },
+  {
+   "fieldname": "question15_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q15 was sent"
+  },
+  {
+   "fieldname": "question16_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q16 was sent"
+  },
+  {
+   "fieldname": "question17_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q17 was sent"
+  },
+  {
+   "fieldname": "question18_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q18 was sent"
+  },
+  {
+   "fieldname": "question19_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q19 was sent"
+  },
+  {
+   "fieldname": "question20_times_sent",
+   "fieldtype": "Int",
+   "label": "Times Q20 was sent"
+  },
+  {
+   "fieldname": "question10_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question10 Last sent"
+  },
+  {
+   "fieldname": "question11_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question11 Last sent"
+  },
+  {
+   "fieldname": "question12_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question12 Last sent"
+  },
+  {
+   "fieldname": "question13_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question13 Last sent"
+  },
+  {
+   "fieldname": "question14_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question14 Last sent"
+  },
+  {
+   "fieldname": "question15_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question15 Last sent"
+  },
+  {
+   "fieldname": "question16_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question16 Last sent"
+  },
+  {
+   "fieldname": "question17_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question17 Last sent"
+  },
+  {
+   "fieldname": "question18_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question18 Last sent"
+  },
+  {
+   "fieldname": "question19_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question19 Last sent"
+  },
+  {
+   "fieldname": "question20_last_sent",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Question20 Last sent"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "hidden_data_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Internal Data"
+  },
+  {
+   "default": "0",
+   "fieldname": "overdue_alert_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Overdue Alert Sent"
+  },
+  {
+   "default": "0",
+   "fieldname": "alarm_evaluated",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Alarm Evaluated"
+  },
+  {
+   "fieldname": "column_break_wjjg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_xdym",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-12 14:31:40.173546",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Survey_User",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Coordinator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer",
+   "select": 1,
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Connectia'm Administrator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

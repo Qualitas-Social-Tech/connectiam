@@ -1,0 +1,23 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Support Type",
+  "modified": "2024-11-12 17:25:40.850340",
+  "name": "Formative",
+  "support_type": "Formative"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Support Type",
+  "modified": "2024-11-12 17:25:28.878108",
+  "name": "Social",
+  "support_type": "Social"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Support Type",
+  "modified": "2024-11-12 17:25:22.068931",
+  "name": "Emotional",
+  "support_type": "Emotional"
+ }
+]

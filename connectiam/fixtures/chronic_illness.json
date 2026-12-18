@@ -1,0 +1,72 @@
+[
+ {
+  "chronic_illness_name": "Cardiovascular diseases",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:16.889409",
+  "name": "Cardiovascular diseases"
+ },
+ {
+  "chronic_illness_name": "Osteoarthritis and arthritis",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:24.938679",
+  "name": "Osteoarthritis and arthritis"
+ },
+ {
+  "chronic_illness_name": "Osteoporosis",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:31.294198",
+  "name": "Osteoporosis"
+ },
+ {
+  "chronic_illness_name": "Cancer",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:46.799213",
+  "name": "Cancer"
+ },
+ {
+  "chronic_illness_name": "Depression and anxiety",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:30:00.716943",
+  "name": "Depression and anxiety"
+ },
+ {
+  "chronic_illness_name": "Visual and hearing problems",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:30:08.253358",
+  "name": "Visual and hearing problems"
+ },
+ {
+  "chronic_illness_name": "Chronic obstructive pulmonary disease (COPD)",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:39.348956",
+  "name": "Chronic obstructive pulmonary disease (COPD)"
+ },
+ {
+  "chronic_illness_name": "Dementia and Alzheimer's disease",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:53.254302",
+  "name": "Dementia and Alzheimer's disease"
+ },
+ {
+  "chronic_illness_name": "High blood pressure",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:28:55.021486",
+  "name": "High blood pressure"
+ },
+ {
+  "chronic_illness_name": "Type 2 diabetes",
+  "docstatus": 0,
+  "doctype": "Chronic Illness",
+  "modified": "2024-11-13 11:29:02.568210",
+  "name": "Type 2 diabetes"
+ }
+]

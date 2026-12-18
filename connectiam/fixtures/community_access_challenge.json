@@ -1,0 +1,72 @@
+[
+ {
+  "access_challenge_name": "Physical and mobility limitations",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:02.203534",
+  "name": "Physical and mobility limitations"
+ },
+ {
+  "access_challenge_name": "Cognitive and memory problems",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:09.251701",
+  "name": "Cognitive and memory problems"
+ },
+ {
+  "access_challenge_name": "Visual and hearing impairments",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:15.680822",
+  "name": "Visual and hearing impairments"
+ },
+ {
+  "access_challenge_name": "Emotional fragility and mental health issues",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:23.325423",
+  "name": "Emotional fragility and mental health issues"
+ },
+ {
+  "access_challenge_name": "Financial difficulties",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:30.675920",
+  "name": "Financial difficulties"
+ },
+ {
+  "access_challenge_name": "Architectural barriers at home",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:36.614233",
+  "name": "Architectural barriers at home"
+ },
+ {
+  "access_challenge_name": "Lack of adapted or accessible transportation",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:43.509259",
+  "name": "Lack of adapted or accessible transportation"
+ },
+ {
+  "access_challenge_name": "Absence of accessible infrastructure in the community environment",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:35:50.623752",
+  "name": "Absence of accessible infrastructure in the community environment"
+ },
+ {
+  "access_challenge_name": "Social barriers and lack of support networks",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:36:04.687653",
+  "name": "Social barriers and lack of support networks"
+ },
+ {
+  "access_challenge_name": "Extreme weather conditions",
+  "docstatus": 0,
+  "doctype": "Community Access Challenge",
+  "modified": "2024-11-13 11:36:11.920403",
+  "name": "Extreme weather conditions"
+ }
+]

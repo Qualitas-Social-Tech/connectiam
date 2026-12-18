@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-12 17:10:32.716260",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "social_network_platform",
+  "frequency"
+ ],
+ "fields": [
+  {
+   "fieldname": "social_network_platform",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Social network platform",
+   "options": "Social Network Platform"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Frequency",
+   "options": "Always\nOften\nFrom time to time\nVery rarely"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-11-12 18:27:34.947181",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Child Social Network Platform",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

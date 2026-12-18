@@ -1,0 +1,30 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-12 16:27:53.349260",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "deregistration_motive"
+ ],
+ "fields": [
+  {
+   "fieldname": "deregistration_motive",
+   "fieldtype": "Link",
+   "label": "Deregistration motive",
+   "options": "Deregistration Motive"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-11-12 18:27:48.246647",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Child deregistration motive",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

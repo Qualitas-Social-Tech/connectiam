@@ -1,0 +1,138 @@
+{
+ "charts": [
+  {
+   "chart_name": "Activity participation status",
+   "label": "Activity participation status"
+  },
+  {
+   "chart_name": "Beneficiaries by municipality",
+   "label": "Beneficiaries by municipality"
+  }
+ ],
+ "content": "[{\"id\":\"IOospB4JyO\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Community</b></span>\",\"col\":12}},{\"id\":\"RNUPYFPWx6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Communities\",\"col\":3}},{\"id\":\"AE23yU6rzw\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Beneficiaries\",\"col\":3}},{\"id\":\"YsZIEUaKDp\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Volunteers\",\"col\":3}},{\"id\":\"nGi0EnGOLN\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Communication\",\"col\":3}},{\"id\":\"Ts2J4OXBXK\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Community Agents\",\"col\":3}},{\"id\":\"4Zjub7F46o\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Activities</b></span>\",\"col\":12}},{\"id\":\"hr7W0DWMsW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activity Blueprints\",\"col\":3}},{\"id\":\"NfGWkhKbQf\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activities\",\"col\":3}},{\"id\":\"e101fnbOnf\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Surveys</b></span>\",\"col\":12}},{\"id\":\"IzOY0crhat\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Surveys\",\"col\":3}},{\"id\":\"Z1Nkj10nID\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Survey Scheduling\",\"col\":3}},{\"id\":\"e95LyejHDB\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"J1MOVUXkPD\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Data</b></span>\",\"col\":12}},{\"id\":\"OIL43Xi3xJ\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Beneficiaries\",\"col\":4}},{\"id\":\"BM7Dpnv22_\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Volunteers\",\"col\":4}},{\"id\":\"tBQyqbjecC\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Community Agents\",\"col\":4}},{\"id\":\"-pSBAmW5V3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Activities\",\"col\":4}},{\"id\":\"z7j75Fh4hJ\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Activity participation status\",\"col\":6}},{\"id\":\"-qBbukzQQs\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Beneficiaries by municipality\",\"col\":6}}]",
+ "creation": "2024-10-22 12:14:37.583886",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "color-review-points",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Coordination",
+ "links": [],
+ "modified": "2025-10-14 15:43:24.897795",
+ "modified_by": "Administrator",
+ "module": "Connectiam",
+ "name": "Coordination",
+ "number_cards": [
+  {
+   "label": "Total Beneficiaries",
+   "number_card_name": "Total Beneficiaries"
+  },
+  {
+   "label": "Total Community Agents",
+   "number_card_name": "Total Community Agents"
+  },
+  {
+   "label": "Total Volunteers",
+   "number_card_name": "Total Volunteers"
+  },
+  {
+   "label": "Total Activities",
+   "number_card_name": "Total Activities"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Coordinator"
+  },
+  {
+   "role": "Connectia'm Administrator"
+  }
+ ],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Activity Blueprints",
+   "link_to": "Activity Blueprint",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Surveys",
+   "link_to": "Survey",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Communities",
+   "link_to": "Community",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "General Communication",
+   "link_to": "General Communication",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Activities",
+   "link_to": "Activity",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Survey Scheduling",
+   "link_to": "Survey Scheduling",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Beneficiaries",
+   "link_to": "Beneficiary",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Volunteers",
+   "link_to": "Volunteer",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Community Agents",
+   "link_to": "Community Agent",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "Coordination"
+}
